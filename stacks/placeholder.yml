@@ -9,8 +9,15 @@ services:
     container_name: vbk_lagh_festival_placeholder
     restart: unless-stopped
 
+    # 127.0.0.1 ist Pflicht, nicht Stilfrage: Caddy auf dem Host terminiert
+    # TLS und ist das einzige, was nach aussen spricht. Ohne den Praefix
+    # wuerde Docker den Port auf allen Schnittstellen veroeffentlichen und
+    # dabei UFW umgehen.
+    #
+    # Portvergabe auf diesem Server: 8080 Buchsam, 8081 Stadler,
+    # 8082 Solar-Dashboard, 8083 Festival, 8084 Platzhalter.
     ports:
-      - "8082:80"
+      - "127.0.0.1:8084:80"
 
     environment:
       # --- Passwortschutz -------------------------------------------

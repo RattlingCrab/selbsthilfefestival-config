@@ -9,7 +9,12 @@ selbsthilfefestival-hessen.de {
     encode zstd gzip
 
     # Weiterleitung auf den Festival-Container.
-    reverse_proxy vbk_lagh_festival:80
+    #
+    # Auf den Host-Port, NICHT auf den Containernamen: Caddy laeuft hier als
+    # systemd-Dienst auf dem Host und haengt in keinem Docker-Netz - er kann
+    # Containernamen also gar nicht aufloesen. Der Container veroeffentlicht
+    # seinen Port auf 127.0.0.1:8083.
+    reverse_proxy 127.0.0.1:8083
 
     # HSTS erst einschalten, wenn die Domain sicher dauerhaft
     # per HTTPS laeuft - der Header ist schwer zurueckzunehmen.
@@ -22,5 +27,8 @@ selbsthilfefestival-hessen.de {
 }
 
 # Nach dem Festival: dieselbe Domain auf den Platzhalter umbiegen.
-# Dazu oben reverse_proxy auf vbk_lagh_festival_placeholder:80 aendern
-# und Caddy neu laden.
+# Dazu oben reverse_proxy auf 127.0.0.1:8084 aendern und Caddy NEU STARTEN.
+#
+# Nicht "reload": der Bootstrap setzt "admin off" im globalen Caddy-Block,
+# und genau ueber diese Admin-API laeuft "caddy reload". Es muss
+# "systemctl restart caddy" sein.

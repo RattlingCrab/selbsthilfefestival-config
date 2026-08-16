@@ -98,7 +98,7 @@ docker compose pull && docker compose up -d
 ### Nach dem Festival auf die Platzhalterseite umstellen
 
 1. Stack aus `stacks/placeholder.yml` anlegen und starten.
-2. Im Reverse Proxy `reverse_proxy` auf `vbk_lagh_festival_placeholder:80` ändern, Caddy neu laden.
+2. Im Reverse Proxy `reverse_proxy` auf `127.0.0.1:8084` ändern, dann `sudo systemctl restart caddy`.
 3. Festival-Stack laufen lassen oder stoppen — das Image bleibt in der Registry und ist jederzeit zurückholbar.
 
 ### Rollback
