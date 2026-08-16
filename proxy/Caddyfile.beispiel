@@ -5,7 +5,7 @@
 # NICHT hier, sondern im Container - so ist er an das Image gebunden
 # und geht bei einer Proxy-Aenderung nicht versehentlich verloren.
 
-selbsthilfefestival-hessen.de {
+festival-selbsthilfe.de {
     encode zstd gzip
 
     # Weiterleitung auf den Festival-Container.
@@ -24,6 +24,15 @@ selbsthilfefestival-hessen.de {
         output file /var/log/caddy/festival.log
         format json
     }
+}
+
+# www auf die Hauptdomain umleiten. Bewusst als eigener Block mit redir statt
+# als zweiter Name oben: sonst waere derselbe Inhalt unter zwei Adressen
+# erreichbar, und Suchmaschinen muessten raten, welche die richtige ist. Der
+# canonical-Link im HTML zeigt auf die Form ohne www - die Weiterleitung
+# stellt sicher, dass es dabei bleibt.
+www.festival-selbsthilfe.de {
+    redir https://festival-selbsthilfe.de{uri} permanent
 }
 
 # Nach dem Festival: dieselbe Domain auf den Platzhalter umbiegen.
