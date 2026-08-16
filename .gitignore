@@ -1,0 +1,14 @@
+# Echte Betriebswerte gehoeren NIE ins Repo.
+.env
+*.env
+!.env.example
+
+# Werkzeuge
+.idea/
+.vscode/
+*.iml
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini

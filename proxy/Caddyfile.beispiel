@@ -1,0 +1,26 @@
+# Beispiel-Snippet fuer den Reverse Proxy. An die tatsaechliche
+# Caddy-Konfiguration des Servers anpassen.
+#
+# Caddy holt das Zertifikat selbst. Der Passwortschutz sitzt bewusst
+# NICHT hier, sondern im Container - so ist er an das Image gebunden
+# und geht bei einer Proxy-Aenderung nicht versehentlich verloren.
+
+selbsthilfefestival-hessen.de {
+    encode zstd gzip
+
+    # Weiterleitung auf den Festival-Container.
+    reverse_proxy vbk_lagh_festival:80
+
+    # HSTS erst einschalten, wenn die Domain sicher dauerhaft
+    # per HTTPS laeuft - der Header ist schwer zurueckzunehmen.
+    # header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    log {
+        output file /var/log/caddy/festival.log
+        format json
+    }
+}
+
+# Nach dem Festival: dieselbe Domain auf den Platzhalter umbiegen.
+# Dazu oben reverse_proxy auf vbk_lagh_festival_placeholder:80 aendern
+# und Caddy neu laden.

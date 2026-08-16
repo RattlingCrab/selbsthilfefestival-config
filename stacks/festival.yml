@@ -1,0 +1,36 @@
+# Festivalseite 2026 - selbsthilfefestival-hessen.de
+#
+# In Portainer als Stack anlegen und diese Datei als Compose-Inhalt
+# hinterlegen. Die Werte kommen aus der Stack-Umgebung, nicht aus einer
+# .env im Repo.
+services:
+  web:
+    image: ghcr.io/rattlingcrab/selbsthilfefestival-website:${IMAGE_TAG:-prod}
+    container_name: vbk_lagh_festival
+    restart: unless-stopped
+
+    ports:
+      - "8081:80"
+
+    environment:
+      # --- Passwortschutz -------------------------------------------
+      # Solange SITE_PASSWORT gesetzt ist, verlangt die Seite Basic Auth
+      # und sagt Suchmaschinen ab (noindex + robots.txt Disallow).
+      #
+      # LIVEGANG: Variable leeren oder entfernen, Stack neu starten.
+      # Kein neues Image, kein Release noetig.
+      SITE_BENUTZER: "${SITE_BENUTZER:-festival}"
+      SITE_PASSWORT: "${SITE_PASSWORT:-}"
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
