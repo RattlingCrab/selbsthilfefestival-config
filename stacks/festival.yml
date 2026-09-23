@@ -5,20 +5,19 @@
 # .env im Repo.
 services:
   web:
-    # VORUEBERGEHEND: Save-the-Date statt der Festivalseite.
+    # Die Festivalseite. "prod" wandert nur bei einem Release-Tag der
+    # Website mit - ein Push auf main aendert hier also nichts.
     #
-    # Die Festivalseite ist noch nicht fertig, die Domain soll aber schon den
-    # Termin zeigen. Statt den Reverse Proxy auf 8084 umzubiegen - was einen
-    # Caddy-Neustart auf dem Host braucht - zieht dieser Stack einfach das
-    # Platzhalter-Image. Port und Containername bleiben, Caddy merkt nichts.
+    # Wer voruebergehend wieder den Save-the-Date zeigen will: "-website"
+    # durch "-placeholder" ersetzen und als Tag "latest" nehmen (fuer den
+    # Platzhalter gibt es kein Release und damit kein "prod"). Port und
+    # Containername bleiben, Caddy merkt nichts.
     #
-    # ZURUECKSCHALTEN auf die Festivalseite: in der Zeile unten
-    # "-placeholder" wieder durch "-website" ersetzen und den Stack updaten.
-    #
-    # Der Vorgabewert ist hier "latest" und nicht "prod": fuer das
-    # Platzhalter-Image gibt es bislang kein Release und damit kein Tag
-    # "prod" - ein Pull darauf liefe ins Leere.
-    image: ghcr.io/rattlingcrab/selbsthilfefestival-placeholder:${IMAGE_TAG:-latest}
+    # Achtung: Steht in der Stack-Umgebung in Portainer noch
+    # IMAGE_TAG=latest aus der Save-the-Date-Zeit, zieht der Stack den
+    # letzten Stand von main statt des Releases. Auf "prod" setzen oder
+    # die Variable loeschen.
+    image: ghcr.io/rattlingcrab/selbsthilfefestival-website:${IMAGE_TAG:-prod}
     container_name: vbk_lagh_festival
     restart: unless-stopped
 
