@@ -5,19 +5,21 @@
 # .env im Repo.
 services:
   web:
-    # Die Festivalseite. "prod" wandert nur bei einem Release-Tag der
-    # Website mit - ein Push auf main aendert hier also nichts.
+    # SEIT DEM FESTIVAL: Platzhalter statt der Festivalseite.
     #
-    # Wer voruebergehend wieder den Save-the-Date zeigen will: "-website"
-    # durch "-placeholder" ersetzen und als Tag "latest" nehmen (fuer den
-    # Platzhalter gibt es kein Release und damit kein "prod"). Port und
-    # Containername bleiben, Caddy merkt nichts.
+    # Das Fest am 28.11.2026 ist vorbei, die Domain zeigt bis zum naechsten
+    # Festival die Platzhalterseite. Wie beim Save-the-Date im September
+    # zieht dieser Stack dafuer einfach das Platzhalter-Image - Port und
+    # Containername bleiben, Caddy merkt nichts, kein Neustart auf dem Host.
     #
-    # Achtung: Steht in der Stack-Umgebung in Portainer noch
-    # IMAGE_TAG=latest aus der Save-the-Date-Zeit, zieht der Stack den
-    # letzten Stand von main statt des Releases. Auf "prod" setzen oder
-    # die Variable loeschen.
-    image: ghcr.io/rattlingcrab/selbsthilfefestival-website:${IMAGE_TAG:-prod}
+    # Der Tag steht hier fest auf "latest" und haengt bewusst nicht an
+    # IMAGE_TAG: fuer den Platzhalter gibt es kein Release und damit kein
+    # "prod", und ein IMAGE_TAG=prod aus der Stack-Umgebung liefe ins Leere.
+    #
+    # ZURUECK zur Festivalseite: Zeile unten ersetzen durch
+    #   image: ghcr.io/rattlingcrab/selbsthilfefestival-website:${IMAGE_TAG:-prod}
+    # und den Stack updaten.
+    image: ghcr.io/rattlingcrab/selbsthilfefestival-placeholder:latest
     container_name: vbk_lagh_festival
     restart: unless-stopped
 
